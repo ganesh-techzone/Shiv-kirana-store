@@ -1,0 +1,18 @@
+{
+  "name": "शिव किराणा स्टोअर - Shiv Kirana Store",
+  "short_name": "Shiv Kirana",
+  "description": "ब्रह्मणगाव, महाराष्ट्र येथील विश्वासू किराणा दुकान",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf6ee",
+  "theme_color": "#2f5233",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

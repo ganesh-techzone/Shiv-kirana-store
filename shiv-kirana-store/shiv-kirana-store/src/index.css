@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: theme("colors.cream.100");
+  }
+
+  .dark body {
+    background-color: theme("colors.ink.900");
+  }
+
+  ::selection {
+    background-color: theme("colors.saffron.300");
+    color: theme("colors.ink.900");
+  }
+
+  /* Visible keyboard focus everywhere — accessibility floor */
+  :focus-visible {
+    outline: 3px solid theme("colors.saffron.400");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .dark .glass {
+    background: rgba(28, 24, 18, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply font-marathi text-3xl sm:text-4xl md:text-5xl font-bold text-leaf-700 dark:text-leaf-200;
+  }
+
+  .stamp-badge {
+    @apply inline-flex items-center justify-center rounded-full border-4 border-dashed border-saffron-400/80 text-saffron-500 dark:text-saffron-300 font-marathi font-bold text-center animate-stampIn;
+    transform: rotate(-8deg);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+    * {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
